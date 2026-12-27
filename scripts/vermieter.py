@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Anlage-V-Rechner. Aufruf: vermieter.py eingabe.json | --beispiel"""
 import datetime, json, math, sys
+import ferienwohnung as fewo
+from ferienwohnung import anteilig
 
 PFLICHT = ("gesetze-im-internet.de","esth.bundesfinanzministerium.de",
            "www.bundesfinanzministerium.de","bundesfinanzhof.de")
@@ -54,8 +56,9 @@ def offene(d):
         n=o.get("name","?")
         for k in ("einnahmen","werbungskosten","gebaeude","erhaltung","erhaltung_vorjahre","miete_prozent_ortsueblich","fahrt_km"):
             if o.get(k) is None: f.append(f"{n}: {k}")
-        for teil,erlaubt in (("einnahmen",EIN),("werbungskosten",WK),("erhaltung_vorjahre",ALT)):
-            for k,v in (o.get(teil) or {}).items():
+        nur = (o.get("ferienwohnung") or {}).get("nur_vermietung")
+        for teil,erlaubt in (("einnahmen",EIN),("werbungskosten",WK),("erhaltung_vorjahre",ALT),("nur_vermietung",WK)):
+            for k,v in ((nur if teil=="nur_vermietung" else o.get(teil)) or {}).items():
                 if k not in erlaubt: sys.exit(f"{n}: unbekannter Posten {teil}.{k}")
                 if v is None: f.append(f"{n}: {teil}.{k}")
         in_frist=False
@@ -67,6 +70,7 @@ def offene(d):
         if g is not None:
             noetig=["ak_gebaeude","baujahr","monate"]+(["fruehere_instandsetzung_netto"] if in_frist else [])
             f += [f"{n}: gebaeude.{k}" for k in noetig if g.get(k) is None]
+        f += [f"{n}: ferienwohnung{k}" for k in fewo.offene(o.get("ferienwohnung"), d.get("jahr"))]
         if 50 <= (o.get("miete_prozent_ortsueblich") or 0) < 66 and o.get("prognose_positiv") is None:
             f.append(f"{n}: prognose_positiv")
     return f
@@ -81,8 +85,8 @@ def anlage_v(o, raten):
     for k,v in o["werbungskosten"].items(): add(WK[k],v)
     add(82,0.30*o.get("fahrt_km",0))
     for e,n in zip(o["erhaltung"],raten):
-        if n==1: add(55,e["betrag"])
-        else: add(57,e["betrag"]); add(60,e["betrag"]/n)
+        if n==1: add(56 if e.get("anteilig") else 55,e["betrag"])
+        else: add(57,e.get("gesamt",e["betrag"])); add(60,e["betrag"]/n)
     for j,v in o.get("erhaltung_vorjahre",{}).items(): add(ALT[j],v)
     ein=sum(v for k,v in z.items() if k<33)
     wk=sum(v for k,v in z.items() if k>=33 and k!=57)
@@ -128,9 +132,15 @@ def rechne(d):
     f=rechtsstand_fehlt(d)+offene(d)
     if f: return dict(status="OFFEN, bitte nachfragen", fehlt=f)
     if d["jahr"] not in TARIF: sys.exit("Tarif für dieses Jahr fehlt, erst ergänzen (§ 32a EStG).")
+    for o in d["objekte"]: fewo.pruefe(o)
+    ohne_absicht = [o["name"] for o in d["objekte"] if o["ferienwohnung"] and o["ferienwohnung"].get("prognose_positiv") is False
+                    and fewo.prognose_noetig(o["ferienwohnung"], d["jahr"])]
+    if ohne_absicht: return dict(status="Liebhaberei: ohne positive Prognose weder Einnahmen noch Kosten ansetzen; Objekt nach Prüfung herausnehmen", objekte=ohne_absicht)
     pruef = [c for c in map(check15, d["objekte"]) if c]
     gesperrt = {c["objekt"] for c in pruef if c["ueberschritten"]}
     if gesperrt: sys.exit(f"15-%-Grenze überschritten bei {sorted(gesperrt)}: Beträge in ak_gebaeude aufnehmen, nicht als Erhaltung.")
+    v_fewo = fewo.zeilen(d["objekte"]) if d["jahr"]==2025 else "Zeilen nur für 2025 hinterlegt"
+    d = dict(d, objekte=[anteilig(o) for o in d["objekte"]])
     plan = [[1]*len(o.get("erhaltung",[])) for o in d["objekte"]]
     std = lauf(d, plan)
     best = [r[:] for r in plan]
@@ -145,7 +155,7 @@ def rechne(d):
     ohne = steuer(d["zve_ohne_vermietung"], d["jahr"], d.get("splitting",False), d.get("kirchensteuer",0))
     formular = {o["name"]: anlage_v(o,r) for o,r in zip(d["objekte"],best)} if d["jahr"]==2025 else "Zeilen nur für 2025 hinterlegt"
     netto = {o["name"]: objekt(o,r)["ueberschuss"] for o,r in zip(d["objekte"],best)}
-    return dict(anlage_v=formular, ergebnis_nach_kuerzung=netto, anlage_v_variante="optimiert; Wahl nach § 82b vom Nutzer bestätigen lassen", standard_je_objekt=jahr1, pruefung_15_prozent=pruef,
+    return dict(anlage_v=formular, anlage_v_fewo=v_fewo, ergebnis_nach_kuerzung=netto, anlage_v_variante="optimiert; Wahl nach § 82b vom Nutzer bestätigen lassen", standard_je_objekt=jahr1, pruefung_15_prozent=pruef,
         steuer_ohne_vermietung=round(ohne,2),
         standard_steuer_5_jahre=[round(x,2) for x in std],
         optimiert_verteilungsjahre=best,
@@ -157,7 +167,7 @@ BEISPIEL = {"jahr":2025,"splitting":True,"kirchensteuer":0.0,"zve_ohne_vermietun
  "name":"Wohnung 1","einnahmen":{"kaltmiete":9600,"umlagen":2400},
  "werbungskosten":{"schuldzinsen":3000,"umgelegt":2400,"nicht_umgelegt":100},"fahrt_km":200,
  "gebaeude":{"ak_gebaeude":200000,"baujahr":1975,"monate":12},
- "erhaltung":[{"betrag":25000,"in_3_jahren_nach_kauf":False}],"erhaltung_vorjahre":{},"miete_prozent_ortsueblich":90}]}
+ "erhaltung":[{"betrag":25000,"in_3_jahren_nach_kauf":False}],"erhaltung_vorjahre":{},"miete_prozent_ortsueblich":90,"ferienwohnung":False}]}
 
 if __name__ == "__main__":
     for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8")

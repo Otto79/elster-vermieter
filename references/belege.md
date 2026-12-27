@@ -8,3 +8,8 @@
 - Fahrtenliste, Verwaltungskosten, Software
 - Vorjahres-Anlage V (AfA-Basis, offene § 82b-Raten)
 - Mietspiegel oder Vergleichsmieten
+
+Bei Ferienwohnung zusätzlich:
+- Belegungskalender (vermietet, selbst genutzt, leer), Jahresabrechnung des Portals mit Provision
+- Vertrag mit Vermittler oder Agentur, Nachweis der ortsüblichen Vermietungstage, Belegung der Vorjahre
+- Zweitwohnungsteuer, Reinigung, Möbel und Ausstattung

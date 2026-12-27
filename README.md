@@ -8,11 +8,12 @@ Ein Skill für [Claude Code](https://claude.com/claude-code), der privaten Vermi
 - Anlage V 2025 je Objekt mit Zeilennummern
 - Gebäude-AfA, 15-%-Grenze, verbilligte Vermietung, Raten aus Vorjahren
 - Vergleich: Reparaturen sofort absetzen oder nach § 82b EStDV auf 2 bis 5 Jahre verteilen
+- Ferienwohnung und kurzfristige Vermietung: Anlage V-FeWo 2025, Aufteilung bei Selbstnutzung, 25-%-Prüfung der Vermietungstage
 - Fehlende Angaben meldet er als OFFEN, statt 0 anzunehmen
 
 ## Was er nicht kann
 - Andere Jahre: Zeilen gelten nur für 2025. Hinterlegte Tarife: 2025 und 2026
-- V-FeWo, V-Sonstige, Gesellschaften, Umsatzsteuer, Kinderfreibeträge, Verlustrücktrag
+- V-Sonstige, Gesellschaften, gewerbliche oder umsatzsteuerpflichtige Vermietung, Kinderfreibeträge, Verlustrücktrag
 - Pauschbeträge bei Behinderung: dafür gibt es [elster-behinderung](https://github.com/Otto79/elster-behinderung)
 - Das Eintragen im Browser ist nicht in Mein ELSTER erprobt
 - Die Jahre 2 bis 5 im Vergleich sind eine Schätzung
@@ -29,7 +30,7 @@ Benötigt Claude Code und Python 3, keine weiteren Pakete.
 `SKILL.md` muss direkt in diesem Ordner liegen.
 
 ## Benutzen
-Zum Beispiel schreiben: „Hilf mir bei der Anlage V 2025 für meine vermietete Wohnung.“ Claude fragt dann Schritt für Schritt nach.
+Zum Beispiel schreiben: „Hilf mir bei der Anlage V 2025 für meine vermietete Wohnung.“ Claude fragt dann Schritt für Schritt nach. Belege kannst du als Kopien in einen eigenen Ordner legen und den Pfad nennen oder als Foto, Screenshot oder PDF in den Chat einfügen.
 
 Nur rechnen, ohne Claude (unter Windows `python` statt `python3`):
 
@@ -50,6 +51,7 @@ Bitte mit Rechtsgrundlage und erfundenen Zahlen. Tests:
 
 ```
 python3 tests/test_vermieter.py
+python3 tests/test_ferienwohnung.py
 ```
 
 ## Lizenz

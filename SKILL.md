@@ -1,6 +1,6 @@
 ---
 name: elster-vermieter
-description: Bereitet für private Vermieter in Deutschland die Anlage V für Mein ELSTER vor, mit Belegerfassung, AfA, 15-%-Grenze, § 82b-Verteilung, verbilligter Vermietung, Steuerberechnung und Vorher-Nachher-Vergleich. Immer verwenden bei Vermietung, Mieteinnahmen, Anlage V, ELSTER für Vermieter, Gebäude-AfA, Erhaltungsaufwand, Nebenkostenabrechnung in der Steuer oder wenn ein Vermieter seine Steuerlast senken will.
+description: Bereitet für private Vermieter in Deutschland die Anlage V für Mein ELSTER vor, mit Belegerfassung, AfA, 15-%-Grenze, § 82b-Verteilung, verbilligter Vermietung, Ferienwohnung (Anlage V-FeWo), Steuerberechnung und Vorher-Nachher-Vergleich. Immer verwenden bei Vermietung, Mieteinnahmen, Ferienwohnung, Airbnb, kurzfristiger Vermietung, Anlage V, ELSTER für Vermieter, Gebäude-AfA, Erhaltungsaufwand, Nebenkostenabrechnung in der Steuer oder wenn ein Vermieter seine Steuerlast senken will.
 ---
 
 # ELSTER für Vermieter
@@ -15,7 +15,12 @@ Antworte auf Deutsch. Ziel ist eine prüfbare Ausfüllhilfe und die legal niedri
 
 ## Ablauf
 1. Steuerjahr klären. Je Objekt: Nutzung, Anschaffungsdatum, Kaufpreis mit Aufteilung Boden/Gebäude, Baujahr, Wohnfläche, Miete, ortsübliche Miete, Finanzierung. Checkliste: `references/belege.md`.
-2. Belege auslesen, je Betrag Quelle notieren. Zahlungsjahr zählt (§ 11 EStG).
+2. Übergabe der Belege von dir aus anbieten, der Nutzer wählt:
+   - Ordner (gut bei vielen Belegen): Kopien in einen eigenen Ordner legen und den Pfad nennen; hier direkt lesen, Originale nicht verändern. Nie in den Skill-Ordner.
+   - Chat (gut bei wenigen): Fotos, Screenshots oder PDFs einfügen.
+   - Oder Werte selbst tippen.
+   Dabei sagen: Was gelesen wird, geht zur Verarbeitung an Anthropic. Steuer-ID, IBAN und Namen von Mietern vorher schwärzen. Nichts davon auf andere Dienste hochladen.
+   Dann Belege auslesen, je Betrag Quelle notieren. Zahlungsjahr zählt (§ 11 EStG).
 3. Pflicht vor jeder Erklärung: Rechtsstand nach `references/rechtsstand.md` an amtlichen Quellen prüfen und dem Nutzer berichten.
    Dann `references/recht.md` lesen und jede Regel je Objekt prüfen. Werte für das Steuerjahr an gesetze-im-internet.de bestätigen, wenn Websuche verfügbar ist.
 4. Rechnen ausschließlich mit `python3 scripts/vermieter.py eingabe.json` (Format: `--beispiel`). Ergebnis stichprobenartig nachrechnen.
@@ -32,4 +37,4 @@ Antworte auf Deutsch. Ziel ist eine prüfbare Ausfüllhilfe und die legal niedri
 4. Ausfüllhilfe: Anlage, Feld (Zeile falls geprüft), Betrag, Beleg
 5. Offene Punkte und Risiken
 
-Für jedes Objekt eine eigene Anlage V. Ferienwohnung/Kurzzeit zusätzlich V-FeWo; Grundstücksgemeinschaft, unbebaute Grundstücke, Untervermietung in V-Sonstige. Beide sind hier nicht zugeordnet: nur benennen und am Vordruck prüfen.
+Für jedes Objekt eine eigene Anlage V. Ferienwohnung und kurzfristige Vermietung zusätzlich V-FeWo: `references/ferienwohnung.md` lesen. Grundstücksgemeinschaft, unbebaute Grundstücke, Untervermietung in V-Sonstige: hier nicht zugeordnet, nur benennen und am Vordruck prüfen.

@@ -3,7 +3,7 @@ Claude führt sie selbst per Websuche/Abruf durch. Stichwort je Regel aus `recht
 
 | Quelle | Wofür | Adresse |
 |---|---|---|
-| Gesetze (Pflicht) | §§ 7, 7b, 9, 21, 32a EStG, § 82b EStDV | https://www.gesetze-im-internet.de/estg/ |
+| Gesetze (Pflicht) | §§ 7, 7b, 9, 21, 32a EStG, § 82b EStDV; bei Ferienwohnung §§ 4, 12, 19 UStG | https://www.gesetze-im-internet.de/estg/ |
 | Amtliches ESt-Handbuch (Pflicht) | Verwaltungsauffassung je Paragraf; Jahr wählen | https://esth.bundesfinanzministerium.de/ |
 | BMF-Schreiben (Pflicht) | neue Erlasse | https://www.bundesfinanzministerium.de/Web/DE/Service/Publikationen/BMF_Schreiben/bmf_schreiben.html |
 | BFH-Entscheidungen (Pflicht) | IX. Senat = Vermietung; wöchentlich donnerstags | https://www.bundesfinanzhof.de/de/entscheidungen/entscheidungen-online/ |
