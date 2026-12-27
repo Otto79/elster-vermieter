@@ -21,6 +21,4 @@ Je Objekt:
 
 Einmal je Erklärung: zu versteuerndes Einkommen ohne Vermietung, Zusammenveranlagung, Kirchensteuersatz (`kirchensteuer`: 0.09, 0.08 oder 0).
 
-Kind mit Behinderung (`behinderung.py`): Grad, alle Merkzeichen, Pflegegrad (0 = keiner), Gültigkeit des Ausweises, volljährig, ob es in Wohngruppe oder Heim lebt (`wohngruppe`) und an wie vielen Tagen es zu Hause gepflegt wurde, wer zu Hause pflegt (`pflege: false`, wenn niemand), selbst getragene Kosten und Erstattungen. Keine Diagnose erfragen.
-
 Bestätigtes "keine" ausdrücklich eintragen: `erhaltung_vorjahre: {}`, `erhaltung: []`, Beträge 0. Weglassen gilt als offen.

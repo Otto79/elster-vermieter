@@ -1,6 +1,6 @@
 ---
 name: elster-vermieter
-description: Bereitet für private Vermieter in Deutschland die Anlage V für Mein ELSTER vor, mit Belegerfassung, AfA, 15-%-Grenze, § 82b-Verteilung, verbilligter Vermietung, Steuerberechnung und Vorher-Nachher-Vergleich. Deckt auch Kinder mit Behinderung ab (Behinderten- und Pflege-Pauschbetrag, Fahrtkostenpauschale, Anlage Kind). Immer verwenden bei Vermietung, Mieteinnahmen, Anlage V, ELSTER für Vermieter, Gebäude-AfA, Erhaltungsaufwand, Nebenkostenabrechnung in der Steuer oder wenn ein Vermieter seine Steuerlast senken will, auch bei Grad der Behinderung, Merkzeichen oder Pflegegrad eines Kindes.
+description: Bereitet für private Vermieter in Deutschland die Anlage V für Mein ELSTER vor, mit Belegerfassung, AfA, 15-%-Grenze, § 82b-Verteilung, verbilligter Vermietung, Steuerberechnung und Vorher-Nachher-Vergleich. Immer verwenden bei Vermietung, Mieteinnahmen, Anlage V, ELSTER für Vermieter, Gebäude-AfA, Erhaltungsaufwand, Nebenkostenabrechnung in der Steuer oder wenn ein Vermieter seine Steuerlast senken will.
 ---
 
 # ELSTER für Vermieter
@@ -22,8 +22,7 @@ Antworte auf Deutsch. Ziel ist eine prüfbare Ausfüllhilfe und die legal niedri
 5. Für 2025 gilt `references/anlage-v-2025.md`; das Skript gibt die Werte je Zeile aus. Andere Jahre: Vordruck neu prüfen, sie ändern sich.
    Fehlt etwas, nach `references/rueckfragen.md` fragen.
    Soll im Browser ausgefüllt werden: zuerst `references/elster-eintragen.md` lesen.
-6. Kind mit Behinderung oder Pflegegrad: `references/behinderung.md` lesen, mit `python3 scripts/behinderung.py eingabe.json` rechnen (Format: `--beispiel`). Einmal fragen, ob das zutrifft.
-   Gesamtbetrag der Einkünfte einschließlich Vermietung einsetzen. Der Abzug gehört in `zve_ohne_vermietung`, bevor `vermieter.py` rechnet.
+6. Kind mit Behinderung oder Pflegegrad: auf den Skill `elster-behinderung` verweisen oder ihn nutzen, wenn er installiert ist. Dessen Abzug mindert `zve_ohne_vermietung`, bevor `vermieter.py` rechnet.
 7. Ergebnis liefern.
 
 ## Ausgabe

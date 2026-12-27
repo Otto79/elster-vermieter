@@ -8,13 +8,12 @@ Ein Skill für [Claude Code](https://claude.com/claude-code), der privaten Vermi
 - Anlage V 2025 je Objekt mit Zeilennummern
 - Gebäude-AfA, 15-%-Grenze, verbilligte Vermietung, Raten aus Vorjahren
 - Vergleich: Reparaturen sofort absetzen oder nach § 82b EStDV auf 2 bis 5 Jahre verteilen
-- Kind mit Behinderung: Behinderten- und Pflege-Pauschbetrag, Fahrtkostenpauschale, zumutbare Belastung
 - Fehlende Angaben meldet er als OFFEN, statt 0 anzunehmen
 
 ## Was er nicht kann
 - Andere Jahre: Zeilen gelten nur für 2025. Hinterlegte Tarife: 2025 und 2026
 - V-FeWo, V-Sonstige, Gesellschaften, Umsatzsteuer, Kinderfreibeträge, Verlustrücktrag
-- Behinderung der Eltern selbst (nur Kinder)
+- Pauschbeträge bei Behinderung: dafür gibt es [elster-behinderung](https://github.com/Otto79/elster-behinderung)
 - Das Eintragen im Browser ist nicht in Mein ELSTER erprobt
 - Die Jahre 2 bis 5 im Vergleich sind eine Schätzung
 
@@ -37,7 +36,6 @@ Nur rechnen, ohne Claude (unter Windows `python` statt `python3`):
 ```
 python3 scripts/vermieter.py --beispiel > eingabe.json
 python3 scripts/vermieter.py eingabe.json
-python3 scripts/behinderung.py --beispiel
 ```
 
 `vermieter.py` rechnet erst, wenn unter `rechtsstand` eine aktuelle Prüfung der amtlichen Quellen eingetragen ist, siehe `references/rechtsstand.md`.
@@ -52,7 +50,6 @@ Bitte mit Rechtsgrundlage und erfundenen Zahlen. Tests:
 
 ```
 python3 tests/test_vermieter.py
-python3 tests/test_behinderung.py
 ```
 
 ## Lizenz

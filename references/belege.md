@@ -8,7 +8,3 @@
 - Fahrtenliste, Verwaltungskosten, Software
 - Vorjahres-Anlage V (AfA-Basis, offene § 82b-Raten)
 - Mietspiegel oder Vergleichsmieten
-
-# Kind mit Behinderung
-- Schwerbehindertenausweis (beide Seiten) oder Feststellungsbescheid, Pflegegrad-Bescheid
-- Rechnungen, Verordnungen und Erstattungen; Schulgeld, Betreuung
