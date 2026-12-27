@@ -1,0 +1,11 @@
+eingabe*.json
+belege/
+*.pdf
+*.pfx
+*.png
+*.jpg
+*.jpeg
+*.csv
+*.xlsx
+*.skill
+__pycache__/
