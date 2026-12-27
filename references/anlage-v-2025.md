@@ -1,5 +1,5 @@
 # Anlage V, Steuerjahr 2025: Feldzuordnung
-Quelle: amtlicher Vordruck (finanzamt.nrw.de, Anlage V 2025), gelesen am 27.12.2026 als Auszug. Zeilen 90-92 nicht erfasst. Für andere Jahre ungültig. Je Objekt eine Anlage.
+Quelle: Vordruck Anlage V 2025 (Fassung September 2025, Kopie bei Buhl), Zeilen 1 bis 89 gelesen am 27.12.2026. Für andere Jahre ungültig. Je Objekt eine Anlage.
 
 ## Objektangaben
 4-5 Lage | 6 Aktenzeichen Grundsteuermessbescheid | 7 Kaufvertrag, Eigentumsübergang, Bauantrag, Fertigstellung | 8 Veräußerung | 9 Wirtschafts-IdNr. | 10 Ferienwohnung / kurzfristig / Angehörige (je 1=Ja, 2=Nein) | 11 Wohnfläche | 12 davon eigengenutzt/unentgeltlich bzw. Ferienwohnung
@@ -27,7 +27,7 @@ Quelle: amtlicher Vordruck (finanzamt.nrw.de, Anlage V 2025), gelesen am 27.12.2
 | nicht umgelegte Kosten | 76 | 77 | 78 |
 | sonstige (auch GWG, Fahrten) | 80 | 81 | 82 |
 
-79 gezahlte USt | 83 Summe | 84 Vorsteuer | 85 Überschuss | 86 Zurechnung Person A / B | 87 Kürzung verbilligt in % | 88 Kürzung als Betrag (Teilobjekt) | 89 öffentliche Zuschüsse
+79 gezahlte USt | 83 Summe | 84 Vorsteuer | 85 Überschuss = 32 minus 83, ohne Kürzung | 86 Zurechnung Person A / B | 87 Kürzung verbilligt in % | 88 Kürzung als Betrag (Teilobjekt) | 89 öffentliche Zuschüsse
 
 ## Regeln beim Eintragen
 - Verbilligte Vermietung: Werbungskosten in 33-84 voll eintragen, Kürzung nur in 87 oder 88.

@@ -1,6 +1,6 @@
 ---
 name: elster-vermieter
-description: Bereitet für private Vermieter in Deutschland die Anlage V samt V-FeWo und V-Sonstige für Mein ELSTER vor, mit Belegerfassung, AfA, 15-%-Grenze, § 82b-Verteilung, verbilligter Vermietung, Steuerberechnung und Vorher-Nachher-Vergleich. Deckt auch Kinder mit Behinderung ab (Behinderten- und Pflege-Pauschbetrag, Fahrtkostenpauschale, Anlage Kind). Immer verwenden bei Vermietung, Mieteinnahmen, Anlage V, ELSTER für Vermieter, Gebäude-AfA, Erhaltungsaufwand, Nebenkostenabrechnung in der Steuer oder wenn ein Vermieter seine Steuerlast senken will, auch bei Grad der Behinderung, Merkzeichen oder Pflegegrad eines Kindes.
+description: Bereitet für private Vermieter in Deutschland die Anlage V für Mein ELSTER vor, mit Belegerfassung, AfA, 15-%-Grenze, § 82b-Verteilung, verbilligter Vermietung, Steuerberechnung und Vorher-Nachher-Vergleich. Deckt auch Kinder mit Behinderung ab (Behinderten- und Pflege-Pauschbetrag, Fahrtkostenpauschale, Anlage Kind). Immer verwenden bei Vermietung, Mieteinnahmen, Anlage V, ELSTER für Vermieter, Gebäude-AfA, Erhaltungsaufwand, Nebenkostenabrechnung in der Steuer oder wenn ein Vermieter seine Steuerlast senken will, auch bei Grad der Behinderung, Merkzeichen oder Pflegegrad eines Kindes.
 ---
 
 # ELSTER für Vermieter
@@ -33,4 +33,4 @@ Antworte auf Deutsch. Ziel ist eine prüfbare Ausfüllhilfe und die legal niedri
 4. Ausfüllhilfe: Anlage, Feld (Zeile falls geprüft), Betrag, Beleg
 5. Offene Punkte und Risiken
 
-Für jedes Objekt eine eigene Anlage V. Ferienwohnung/Kurzzeit zusätzlich V-FeWo; Grundstücksgemeinschaft, unbebaute Grundstücke, Untervermietung in V-Sonstige.
+Für jedes Objekt eine eigene Anlage V. Ferienwohnung/Kurzzeit zusätzlich V-FeWo; Grundstücksgemeinschaft, unbebaute Grundstücke, Untervermietung in V-Sonstige. Beide sind hier nicht zugeordnet: nur benennen und am Vordruck prüfen.

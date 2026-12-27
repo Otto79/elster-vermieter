@@ -72,7 +72,7 @@ def offene(d):
     return f
 
 def anlage_v(o, raten):
-    """Zeilen des Vordrucks 2025; Werbungskosten voll, Kürzung nur in Zeile 87."""
+    """Zeilen des Vordrucks 2025; Werbungskosten voll, Zeile 85 = 32 minus 83; Kürzung nur in Zeile 87, die rechnet das Finanzamt."""
     z={}
     def add(nr,v):
         if v: z[nr]=round(z.get(nr,0)+v,2)
@@ -88,7 +88,7 @@ def anlage_v(o, raten):
     wk=sum(v for k,v in z.items() if k>=33 and k!=57)
     quote=objekt(o,raten)["abzugsquote"]
     if quote<1: z[87]=round((1-quote)*100,2)
-    z[32]=round(ein,2); z[83]=round(wk,2); z[85]=round(ein-wk*quote,2)
+    z[32]=round(ein,2); z[83]=round(wk,2); z[85]=round(ein-wk,2)
     return {str(k):z[k] for k in sorted(z)}
 
 def objekt(o, raten):
@@ -144,7 +144,8 @@ def rechne(d):
     jahr1 = [objekt(o,r) for o,r in zip(d["objekte"],plan)]
     ohne = steuer(d["zve_ohne_vermietung"], d["jahr"], d.get("splitting",False), d.get("kirchensteuer",0))
     formular = {o["name"]: anlage_v(o,r) for o,r in zip(d["objekte"],best)} if d["jahr"]==2025 else "Zeilen nur für 2025 hinterlegt"
-    return dict(anlage_v=formular, anlage_v_variante="optimiert; Wahl nach § 82b vom Nutzer bestätigen lassen", standard_je_objekt=jahr1, pruefung_15_prozent=pruef,
+    netto = {o["name"]: objekt(o,r)["ueberschuss"] for o,r in zip(d["objekte"],best)}
+    return dict(anlage_v=formular, ergebnis_nach_kuerzung=netto, anlage_v_variante="optimiert; Wahl nach § 82b vom Nutzer bestätigen lassen", standard_je_objekt=jahr1, pruefung_15_prozent=pruef,
         steuer_ohne_vermietung=round(ohne,2),
         standard_steuer_5_jahre=[round(x,2) for x in std],
         optimiert_verteilungsjahre=best,

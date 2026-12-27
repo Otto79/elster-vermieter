@@ -74,6 +74,13 @@ def test_sonderabschreibungen_in_zeile_38_und_41():
     assert (z["38"], z["41"]) == (700, 300)
     assert z["83"] - ohne["83"] == 1000
 
+def test_zeile_85_ohne_kuerzung_bei_verbilligter_vermietung():
+    d = eingabe(); d["objekte"][0]["miete_prozent_ortsueblich"] = 40
+    r = rechne(d); z = r["anlage_v"]["Wohnung 1"]
+    assert z["87"] == 60
+    assert z["85"] == round(z["32"] - z["83"], 2), "Zeile 85 muss Zeile 32 minus 83 sein"
+    assert r["ergebnis_nach_kuerzung"]["Wohnung 1"] == round(z["32"] - z["83"]*0.4, 2)
+
 def kommandozeile(kodierung, **objekt_werte):
     d = eingabe(); d["objekte"][0].update(objekt_werte, name="Müllerstraße")
     with tempfile.TemporaryDirectory() as ordner:
