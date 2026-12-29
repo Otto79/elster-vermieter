@@ -41,6 +41,40 @@ python3 scripts/vermieter.py eingabe.json
 
 `vermieter.py` rechnet erst, wenn unter `rechtsstand` eine aktuelle Prüfung der amtlichen Quellen eingetragen ist, siehe `references/rechtsstand.md`.
 
+## Welche Seiten freigeben?
+Claude fragt beim ersten Abruf einer Seite nach. Für diesen Skill reichen diese Adressen:
+
+| Adresse | Wofür | Nötig? |
+|---|---|---|
+| `www.gesetze-im-internet.de` | Gesetzestexte | ja |
+| `esth.bundesfinanzministerium.de` | Amtliches Einkommensteuer-Handbuch | ja |
+| `www.bundesfinanzministerium.de` | Schreiben des Finanzministeriums | ja |
+| `www.bundesfinanzhof.de` | Urteile des Bundesfinanzhofs | ja |
+| `www.recht.bund.de` | Bundesgesetzblatt: neue Gesetze | empfohlen |
+| `www.formulare-bfinv.de` | Amtliche Vordrucke mit Zeilennummern | empfohlen |
+| `www.elster.de` | Nur wenn Claude im Browser ausfüllen soll | nur bei Bedarf |
+
+Ohne die vier Pflichtseiten rechnet `vermieter.py` nicht. Alles andere kannst du ablehnen. Die Seiten werden nur gelesen, deine Daten gehören dort nicht hin.
+
+`www.elster.de` am besten jedes Mal einzeln erlauben, nie dauerhaft. Manche Claude-Versionen sperren die Seite ganz; dann trägst du die Werte selbst ein. Anmelden und Absenden machst immer du.
+
+**Damit Claude Code nicht jedes Mal fragt**, diese Regeln in `~/.claude/settings.json` ergänzen (Windows: `%USERPROFILE%\.claude\settings.json`). Steht dort schon etwas, nur die Zeilen in die vorhandene Liste `allow` übernehmen:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.gesetze-im-internet.de)",
+      "WebFetch(domain:esth.bundesfinanzministerium.de)",
+      "WebFetch(domain:www.bundesfinanzministerium.de)",
+      "WebFetch(domain:www.bundesfinanzhof.de)",
+      "WebFetch(domain:www.recht.bund.de)",
+      "WebFetch(domain:www.formulare-bfinv.de)"
+    ]
+  }
+}
+```
+
 ## Datenschutz
 - Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Steuer-ID, IBAN und Diagnosen sind nicht nötig: vorher schwärzen.
 - Belege in einem eigenen Ordner außerhalb des Skills ablegen.

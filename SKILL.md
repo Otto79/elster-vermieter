@@ -22,6 +22,7 @@ Antworte auf Deutsch. Ziel ist eine prüfbare Ausfüllhilfe und die legal niedri
    Dabei sagen: Was gelesen wird, geht zur Verarbeitung an Anthropic. Steuer-ID, IBAN und Namen von Mietern vorher schwärzen. Nichts davon auf andere Dienste hochladen.
    Dann Belege auslesen, je Betrag Quelle notieren. Zahlungsjahr zählt (§ 11 EStG).
 3. Pflicht vor jeder Erklärung: Rechtsstand nach `references/rechtsstand.md` an amtlichen Quellen prüfen und dem Nutzer berichten.
+   Fragt Claude nach Freigaben: Der Nutzer muss nur die Adressen aus der README erlauben. Gesperrte Seiten nicht umgehen, sondern nennen.
    Dann `references/recht.md` lesen und jede Regel je Objekt prüfen. Werte für das Steuerjahr an gesetze-im-internet.de bestätigen, wenn Websuche verfügbar ist.
 4. Rechnen ausschließlich mit `python3 scripts/vermieter.py eingabe.json` (Format: `--beispiel`). Ergebnis stichprobenartig nachrechnen.
 5. Für 2025 gilt `references/anlage-v-2025.md`; das Skript gibt die Werte je Zeile aus. Andere Jahre: Vordruck neu prüfen, sie ändern sich.
