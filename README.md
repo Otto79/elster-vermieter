@@ -19,7 +19,7 @@ Ein Skill für [Claude Code](https://claude.com/claude-code), der privaten Vermi
 - Die Jahre 2 bis 5 im Vergleich sind eine Schätzung
 
 ## Installation
-Benötigt Claude Code und Python 3, keine weiteren Pakete. Ohne Claude: siehe [LM Studio oder Ollama](#ohne-claude-lm-studio-oder-ollama-mit-gemma-oder-qwen).
+Benötigt Claude Code und Python 3, keine weiteren Pakete. Es geht auch mit [LM Studio oder Ollama](#ohne-claude-lm-studio-oder-ollama-mit-gemma-oder-qwen) und mit [Antigravity oder Qwen Code](#mit-antigravity-oder-qwen-code).
 
 1. Auf dieser Seite **Code → Download ZIP** wählen und entpacken.
 2. Den Ordner in `elster-vermieter` umbenennen und hierhin legen:
@@ -106,8 +106,26 @@ Wer Claude Code installiert hat, kann es stattdessen mit dem lokalen Modell verb
 - Ollama: `ollama launch claude` und ein Modell **ohne** `cloud` im Namen wählen
 - LM Studio: `ANTHROPIC_BASE_URL=http://localhost:1234` und `ANTHROPIC_AUTH_TOKEN=lmstudio` setzen, dann `claude --model NAME` ([Anleitung](https://lmstudio.ai/docs/integrations/claude-code))
 
+## Mit Antigravity oder Qwen Code
+[Google Antigravity](https://antigravity.google/docs/skills) und [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) lesen laut ihren Anleitungen dasselbe Skill-Format. Noch nicht erprobt.
+
+1. Den Ordner `elster-vermieter` hierhin legen, beide Programme finden ihn dort:
+   - Windows: `%USERPROFILE%\.agents\skills\elster-vermieter`
+   - macOS/Linux: `~/.agents/skills/elster-vermieter`
+2. Programm neu starten und `/elster-vermieter` eintippen oder das Anliegen beschreiben.
+
+**Seiten freigeben:** dieselben Adressen wie [oben](#welche-seiten-freigeben), aber anders geschrieben. Wer nichts einträgt, wird normalerweise vor dem Abruf gefragt.
+
+| Programm | Schreibweise je Adresse | Wo |
+|---|---|---|
+| Antigravity | `read_url(www.gesetze-im-internet.de)` | [Settings > Permissions](https://antigravity.google/docs/permissions), dort nur die Adresse ohne `read_url(…)` einfügen |
+| Qwen Code | `WebFetch(www.gesetze-im-internet.de)` | [`settings.json`](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/), Liste `permissions.allow` |
+
+- **Datenschutz:** Was das Programm liest, geht an den Anbieter des gewählten Modells. Nur mit einem lokalen Modell bleibt es auf dem Rechner; Qwen Code kann [Ollama und LM Studio](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/) nutzen.
+- **Keine Sperren:** Die Sperren aus `lokal.py` gelten hier nicht. Nur Zahlen aus der Ausgabe des Rechners übernehmen. Für kleine lokale Modelle ist `lokal.py` die sicherere Wahl.
+
 ## Datenschutz
-- Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Mit `lokal.py` nicht. Steuer-ID, IBAN und Diagnosen sind nicht nötig: vorher schwärzen.
+- Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Mit `lokal.py` nicht, bei anderen Programmen an den Anbieter des gewählten Modells. Steuer-ID, IBAN und Diagnosen sind nicht nötig: vorher schwärzen.
 - Belege in einem eigenen Ordner außerhalb des Skills ablegen.
 - Nie echte Belege oder Steuerdaten in Issues, Forks oder Pull Requests hochladen.
 

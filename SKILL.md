@@ -19,7 +19,7 @@ Antworte auf Deutsch. Ziel ist eine prüfbare Ausfüllhilfe und die legal niedri
    - Ordner (gut bei vielen Belegen): Kopien in einen eigenen Ordner legen und den Pfad nennen; hier direkt lesen, Originale nicht verändern. Nie in den Skill-Ordner.
    - Chat (gut bei wenigen): Fotos, Screenshots oder PDFs einfügen.
    - Oder Werte selbst tippen.
-   Dabei sagen: Was gelesen wird, geht zur Verarbeitung an Anthropic (nicht bei einem lokalen Modell). Steuer-ID, IBAN und Namen von Mietern vorher schwärzen. Nichts davon auf andere Dienste hochladen.
+   Dabei sagen: Was gelesen wird, geht zur Verarbeitung an den Anbieter des Modells (bei Claude: Anthropic); nur bei einem lokalen Modell bleibt es auf dem Rechner. Steuer-ID, IBAN und Namen von Mietern vorher schwärzen. Nichts davon auf weitere Dienste hochladen.
    Dann Belege auslesen, je Betrag Quelle notieren. Zahlungsjahr zählt (§ 11 EStG).
 3. Pflicht vor jeder Erklärung: Rechtsstand nach `references/rechtsstand.md` an amtlichen Quellen prüfen und dem Nutzer berichten.
    Fragt Claude nach Freigaben: Der Nutzer muss nur die Adressen aus der README erlauben. Gesperrte Seiten nicht umgehen, sondern nennen.
